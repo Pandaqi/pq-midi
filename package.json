@@ -1,0 +1,74 @@
+{
+  "name": "@pandaqi/pq-midi",
+  "version": "1.0.0",
+  "description": "Play, display and visualize MIDI files in the browser.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Pandaqi",
+  "homepage": "https://github.com/Pandaqi/pq-midi#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Pandaqi/pq-midi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Pandaqi/pq-midi/issues"
+  },
+  "keywords": [
+    "midi",
+    "music",
+    "web-audio",
+    "player",
+    "visualizer",
+    "pandaqi"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./auto": {
+      "types": "./dist/auto.d.ts",
+      "default": "./dist/auto.js"
+    },
+    "./global": {
+      "types": "./dist/global.d.ts",
+      "default": "./dist/global.js"
+    },
+    "./package.json": "./package.json",
+    "./styles.css": "./dist/styles.css",
+    "./sass/*": "./dist/sass/*",
+    "./hugo/*": "./dist/hugo/*",
+    "./static/*": "./dist/static/*",
+    "./*.js": "./dist/*.js",
+    "./*": {
+      "types": "./dist/*.d.ts",
+      "default": "./dist/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "pq_midi_inaction.webp",
+    "pq_midi_what_it_looks_like.webp",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "bun run scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "bun run build",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2",
+    "typescript": "5.9.3",
+    "vitepress": "^1.6.4"
+  }
+}

@@ -1,0 +1,12 @@
+{
+    "name": "@pandaqi/pq-midi",
+    "bundle": "pq-midi.global.js",
+    "static": [
+        ["src/sass", "sass"],
+        ["src/hugo", "hugo"],
+        ["static/midi", "static/midi"]
+    ],
+    "css": [
+        ["src/sass/pq-midi.scss", "styles.css"]
+    ]
+}

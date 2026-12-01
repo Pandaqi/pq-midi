@@ -1,4 +1,6 @@
-@use "critical_modules/globals" as g;
+// Styling only: this file compiles on its own. The tokens it needs come from `_tokens.scss`, and every
+// one of them is a CSS custom property a host page can override (see that file for the names).
+@use "tokens" as g;
 
 figure.midi-player {
     margin: 0;
@@ -11,9 +13,7 @@ figure.midi-player {
         font-weight: 900;
         transition: transform 0.2s, filter 0.2s;
 
-        @include g.themed() {
-            background-color: g.t("midi-button-bg-color");
-        }
+        background-color: g.$button-bg;
 
         &:hover {
             transform: scale(1.04);
@@ -42,10 +42,8 @@ figure.midi-player {
         padding: 0.25em;
         max-width: 4em;
         
-        @include g.themed() {
-            color: g.t("def-bg-color");
-            background-color: g.t("transparent-bg-heavy");
-        }
+        color: g.$overlay-text;
+        background-color: g.$overlay-bg;
     }
 
     input:invalid {
@@ -80,13 +78,13 @@ figure.midi-player {
 }
 
 .midi-canvas {
-    @include g.themed() {
-        background-color: g.t("midi-canvas-bg-color");
-    }
+    background-color: g.$canvas-bg;
 }
 
 .midi-parse-feedback {
-    @include g.themed() {
-        color: g.t("midi-error-color");
-    }
+    color: g.$error;
+}
+// Safety net: if the JS bundle never initialises, don't collapse the widget to nothing
+figure.midi-player:not(:has(canvas)) {
+    min-height: 6em;
 }

@@ -1,3 +1,47 @@
+## Install
+
+```bash
+bun add @pandaqi/pq-midi
+```
+
+```js
+import "@pandaqi/pq-midi/auto"; // initializes every .midi-player on the page
+```
+
+The package ships the note samples under `dist/static/midi/audio/`; copy `dist/static` into your
+site's static root so they are served at `<base>/midi/audio`, where `<base>` is
+`window.PQ_BASE_URL`. The standalone IIFE at
+`dist/pq-midi.global.js` exposes `globalThis.PQ_MIDI`.
+
+### Styles
+
+`dist/styles.css` is the complete stylesheet: link it and the player looks right.
+
+```html
+<link rel="stylesheet" href="node_modules/@pandaqi/pq-midi/dist/styles.css">
+```
+
+If you use sass, `dist/sass/_midi.scss` is the same stylesheet as a partial you can compile into your
+own bundle. Colours and the font are CSS custom properties, so you can recolour the player without
+editing the file:
+
+| Variable | Default |
+| --- | --- |
+| `--pq-font-header` | `"Dosis"` |
+| `--pq-button-bg` | `#eeb850` |
+| `--pq-overlay-text` | `#fbfcfc` |
+| `--pq-overlay-bg` | `rgba(0, 0, 0, 0.8)` |
+| `--pq-midi-canvas-bg` | `transparent` |
+| `--pq-midi-error` | `red` |
+
+```css
+.theme-dark {
+    --pq-overlay-text: #211414;
+    --pq-overlay-bg: rgba(255, 255, 255, 0.8);
+    --pq-midi-canvas-bg: #fcfcfc;
+}
+```
+
 I made a thing again! Something I couldn't find anywhere else on the internet, but which proved to be immensely useful. It's called "PQ_MIDI" ( = Pandaqi Midi).
 
 It's an **audio visualizer and player** using vanilla JavaScript, specifically made for usage in a Hugo website. 

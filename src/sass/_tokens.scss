@@ -1,0 +1,27 @@
+/* Design tokens for the MIDI widget.
+ *
+ * Every themable value is a CSS custom property, and the value after the comma is the fallback.
+ * That means `dist/styles.css` is a complete stylesheet on its own, and a host can recolour the
+ * widget by setting these variables on any ancestor element, for example a light and a dark set
+ * on `.theme-light` and `.theme-dark`:
+ *
+ *   .theme-dark {
+ *       --pq-overlay-text: #211414;
+ *       --pq-overlay-bg: rgba(255, 255, 255, 0.8);
+ *   }
+ */
+$header-font: var(--pq-font-header, "Dosis");
+
+$button-bg: var(--pq-button-bg, #eeb850);
+$overlay-text: var(--pq-overlay-text, #fbfcfc);
+$overlay-bg: var(--pq-overlay-bg, rgba(0, 0, 0, 0.8));
+
+$canvas-bg: var(--pq-midi-canvas-bg, transparent);
+$error: var(--pq-midi-error, red);
+
+@mixin flex-center() {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+}
